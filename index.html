@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1663A8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SPF 小鼠管家">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <title>SPF 小鼠管家</title>
+  <link rel="icon" href="images/app-icon.svg">
+  <link rel="apple-touch-icon" href="images/app-icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- ========== 登录 ========== -->
+  <div id="login-view" class="login-screen hidden">
+    <div class="login-card">
+      <div class="login-logo"><img src="images/app-icon.svg" alt="SPF 小鼠管家"></div>
+      <h1 class="login-title">SPF 小鼠管家</h1>
+      <p class="login-subtitle">实验小组内部协作 · 排班与记录</p>
+      <div class="login-features">
+        <div class="feature-item"><span class="feature-dot"></span>屏障环境排班，责任到人</div>
+        <div class="feature-item"><span class="feature-dot"></span>值日填报与表格汇总</div>
+        <div class="feature-item"><span class="feature-dot"></span>小鼠档案与笼位追溯</div>
+        <div class="feature-item"><span class="feature-dot"></span>调班申请，双方确认后生效</div>
+      </div>
+      <form id="login-form" novalidate>
+        <label class="field-label required">邮箱</label>
+        <input id="login-email" class="field-input" type="email" placeholder="输入邮箱" autocomplete="email">
+        <div class="code-row">
+          <input id="login-code" class="field-input" type="text" inputmode="numeric" placeholder="验证码" autocomplete="one-time-code">
+          <button id="send-code-btn" class="code-btn" type="button">获取验证码</button>
+        </div>
+        <div id="login-msg" class="form-msg"></div>
+        <button id="login-submit" class="btn-primary" type="submit">登录 / 注册</button>
+      </form>
+      <p class="login-note">首次使用输入邮箱获取验证码即可注册，无需密码。</p>
+    </div>
+  </div>
+
+  <!-- ========== 主界面 ========== -->
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img class="brand-ico" src="images/mouse-mark.svg" alt="">
+          <span>SPF 小鼠管家</span>
+        </div>
+        <div class="user-chip" id="user-chip"></div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content"></main>
+
+    <nav class="tabbar">
+      <button class="tab" data-tab="home">
+        <span class="tab-ico-wrap">
+          <img class="ico" src="images/tab-overview.svg" alt="">
+          <img class="ico on" src="images/tab-overview-on.svg" alt="">
+        </span>
+        <span class="tab-txt">总览</span>
+      </button>
+      <button class="tab" data-tab="shift">
+        <span class="tab-ico-wrap">
+          <img class="ico" src="images/tab-shift.svg" alt="">
+          <img class="ico on" src="images/tab-shift-on.svg" alt="">
+        </span>
+        <span class="tab-txt">排班</span>
+      </button>
+      <button class="tab center" data-tab="record">
+        <span class="center-btn"><img src="images/tab-record-on.svg" alt=""></span>
+        <span class="tab-txt center-txt">记录</span>
+      </button>
+      <button class="tab" data-tab="mice">
+        <span class="tab-ico-wrap wide">
+          <img class="ico" src="images/tab-mouse.svg" alt="">
+          <img class="ico on" src="images/tab-mouse-on.svg" alt="">
+        </span>
+        <span class="tab-txt">小鼠</span>
+      </button>
+      <button class="tab" data-tab="mine">
+        <span class="tab-ico-wrap">
+          <img class="ico" src="images/tab-mine.svg" alt="">
+          <img class="ico on" src="images/tab-mine-on.svg" alt="">
+        </span>
+        <span class="tab-txt">我的</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="loading-screen" class="loading-screen">
+    <div class="spinner"></div>
+    <p>正在加载…</p>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="vendor-sdk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
